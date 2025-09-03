@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Immersive Lottie Alien on Ground</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: url('https://storage.googleapis.com/glide-prod.appspot.com/uploads-v2/n9Cajf1I8WqZMCAGFAN3/pub/d0PZFYM7tMSEPzwWCK63.png') no-repeat center center;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+    }
+
+    #animationWrapper {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 120%;
+      max-width: 1080px;
+      height: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      will-change: transform;
+    }
+
+    dotlottie-wc {
+      width: 100%;
+      height: 100%;
+      max-height: 100vh;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+  <div id="animationWrapper">
+    <dotlottie-wc src="https://lottie.host/b8e1e197-d947-4016-a378-a2942bdb2e0d/MR7OGpLCmG.lottie" autoplay loop speed="1"></dotlottie-wc>
+  </div>
+
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+  <script>
+    const wrapper = document.getElementById('animationWrapper');
+
+    let t = 0; // time for automatic motion
+
+    // Device tilt effect
+    let tiltX = 0;
+    let tiltY = 0;
+    window.addEventListener('deviceorientation', (event) => {
+      tiltX = event.gamma / 10; // subtle horizontal rotation
+      tiltY = event.beta / 10;  // subtle vertical rotation
+    });
+
+    function animate() {
+      t += 0.02; // speed of vertical motion
+
+      // Vertical offset (up/down) using sine wave
+      const verticalOffset = Math.sin(t) * 50; // px movement
+      const scaleFactor = 1 + (verticalOffset / 500); // slightly bigger when lower
+
+      // Combine tilt and auto motion
+      wrapper.style.transform = `
+        translate(-50%, calc(-50% + ${verticalOffset}px))
+        rotateY(${tiltX}deg)
+        rotateX(${-tiltY}deg)
+        scale(${scaleFactor})
+      `;
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
